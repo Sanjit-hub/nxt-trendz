@@ -1,3 +1,7 @@
+import Popup from 'reactjs-popup'
+import 'reactjs-popup/dist/index.css'
+
+import PaymentPopup from '../PaymentPopup'
 import CartContext from '../../context/CartContext'
 
 import './index.css'
@@ -26,9 +30,17 @@ const CartSummary = () => (
               {totalItemsCount} Items in Cart
             </p>
           </div>
-          <button type="button" className="checkout-button">
-            Checkout
-          </button>
+          <Popup
+            modal
+            trigger={
+              <button type="button" className="checkout-button">
+                Checkout
+              </button>
+            }
+            overlayStyle={{backgroundColor: 'rgba(15, 23, 42, 0.6)'}}
+          >
+            {close => <PaymentPopup close={close} />}
+          </Popup>
         </div>
       )
     }}
